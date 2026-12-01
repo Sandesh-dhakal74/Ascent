@@ -1,0 +1,93 @@
+﻿
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+[36m?[0m
+[36m??[0m [36mJUnit Jupiter[0m [32m?[0m
+[36m?  ??[0m [36mGoalTest[0m [32m?[0m
+[36m?  ?  ??[0m [34mGoal: 202.5 cal against a target of 1000 is about 20.25 percent[0m [32m?[0m
+[36m?  ?  ??[0m [34mGoal: a blank description is rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mGoal: landing exactly on the target counts as achieved, just short does not[0m [32m?[0m
+[36m?  ?  ??[0m [34mGoal: progress can go past 100 percent[0m [32m?[0m
+[36m?  ?  ??[0m [34mGoal: an empty log is 0 percent[0m [32m?[0m
+[36m?  ?  ??[0m [34mGoal: a target of 0 or less is rejected, a tiny positive target is fine[0m [32m?[0m
+[36m?  ?  ??[0m [34mGoal: checking progress against a null log is rejected[0m [32m?[0m
+[36m?  ??[0m [36mExerciseTest[0m [32m?[0m
+[36m?  ?  ??[0m [34mStrength: summary line shows sets, reps, weight, volume and calories[0m [32m?[0m
+[36m?  ?  ??[0m [34mStrength: weight of 0 is allowed (bodyweight) and burns 0 cal[0m [32m?[0m
+[36m?  ?  ??[0m [34mFlexibility: 30 minutes at intensity 3 burns 90 cal[0m [32m?[0m
+[36m?  ?  ??[0m [34mAny exercise: an impossible or badly written date is rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mCardio: summary line shows distance, time, pace and calories[0m [32m?[0m
+[36m?  ?  ??[0m [34mCardio: 2 miles in 20 minutes is a 10 min/mile pace and burns 200 cal[0m [32m?[0m
+[36m?  ?  ??[0m [34mFlexibility: summary line shows time, intensity and calories[0m [32m?[0m
+[36m?  ?  ??[0m [34mStrength: 3 x 10 at 135 lbs moves 4050 lbs and burns 202.5 cal[0m [32m?[0m
+[36m?  ?  ??[0m [34mCardio: calories come out to about 100 per mile at any pace[0m [32m?[0m
+[36m?  ?  ??[0m [34mAny exercise: a blank or missing name is rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mFlexibility: zero duration is rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mStrength: 0 sets, 0 reps and negative weight are rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mFlexibility: intensity 0 and 6 are just outside the range and are rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mCardio: zero distance and zero time are rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mFlexibility: intensity 1 and 5 are the edges and are both accepted[0m [32m?[0m
+[36m?  ?  ??[0m [34mCardio: a very small distance and time are still accepted[0m [32m?[0m
+[36m?  ?  ??[0m [34mAny exercise: missing notes become an empty string[0m [32m?[0m
+[36m?  ?  ??[0m [34mStrength: 1 set and 1 rep is the smallest allowed[0m [32m?[0m
+[36m?  ??[0m [36mWorkoutTest[0m [32m?[0m
+[36m?  ?  ??[0m [34mWorkout: adding null is rejected and nothing is added[0m [32m?[0m
+[36m?  ?  ??[0m [34mWorkout: exercises stay in the order they were added[0m [32m?[0m
+[36m?  ?  ??[0m [34mWorkout: total adds up all three kinds of exercise (492.5 cal)[0m [32m?[0m
+[36m?  ?  ??[0m [34mWorkout: a new workout is empty and has 0 calories[0m [32m?[0m
+[36m?  ?  ??[0m [34mDates: real dates written as YYYY-MM-DD are valid[0m [32m?[0m
+[36m?  ?  ??[0m [34mDates: Feb 29 is valid in a leap year and invalid otherwise[0m [32m?[0m
+[36m?  ?  ??[0m [34mWorkout: a blank name or a bad date is rejected[0m [32m?[0m
+[36m?  ?  ??[0m [34mDates: wrong shapes and impossible days are invalid[0m [32m?[0m
+[36m?  ?  ??[0m [34mLog: a new log is empty and has 0 lifetime calories[0m [32m?[0m
+[36m?  ?  ??[0m [34mLog: adding null is rejected and the count stays the same[0m [32m?[0m
+[36m?  ?  ??[0m [34mLog: lifetime total adds up every workout (695 cal)[0m [32m?[0m
+[36m?  ??[0m [36mAppLogTest[0m [32m?[0m
+[36m?  ?  ??[0m [34mEvents: starting, adding and finishing a workout are logged at INFO[0m [32m?[0m
+[36m?  ?  ??[0m [34mFile: a file that cannot be opened falls back to the console, no crash[0m [32m?[0m
+[36m?  ?  ??[0m [34mEvents: discarding a workout and setting a goal are logged at INFO[0m [32m?[0m
+[36m?  ?  ??[0m [34mLevel setting: a real name is used, anything else becomes INFO[0m [32m?[0m
+[36m?  ?  ??[0m [34mFile: an error is written with its stack trace[0m [32m?[0m
+[36m?  ?  ??[0m [34mFile: each line has the time, the level, the class and the message[0m [32m?[0m
+[36m?  ?  ??[0m [34mFile: starting twice does not write every line twice[0m [32m?[0m
+[36m?  ?  ??[0m [34mFile: new lines are added after what is already there[0m [32m?[0m
+[36m?  ?  ??[0m [34mEvents: an action that is rejected is not logged as if it happened[0m [32m?[0m
+[36m?  ?  ??[0m [34mFile: a folder that does not exist yet is created[0m [32m?[0m
+[36m?  ?  ??[0m [34mErrors: rejected input shown to the user is logged at WARNING[0m [32m?[0m
+[36m?  ??[0m [36mAscentControllerTest[0m [32m?[0m
+[36m?     ??[0m [34mDiscard: with no workout open is rejected[0m [32m?[0m
+[36m?     ??[0m [34mObserver: every registered listener is told[0m [32m?[0m
+[36m?     ??[0m [34mFinish: a workout with no exercises is rejected and stays open[0m [32m?[0m
+[36m?     ??[0m [34mFinish: with no workout open is rejected[0m [32m?[0m
+[36m?     ??[0m [34mStart: a blank name or an impossible date is rejected and nothing opens[0m [32m?[0m
+[36m?     ??[0m [34mObserver: a removed listener stops hearing, the others keep hearing[0m [32m?[0m
+[36m?     ??[0m [34mFinish: a new workout can be started afterwards[0m [32m?[0m
+[36m?     ??[0m [34mGoal: a bad goal is rejected and the old goal is kept[0m [32m?[0m
+[36m?     ??[0m [34mObserver: each successful action tells the listener exactly once[0m [32m?[0m
+[36m?     ??[0m [34mObserver: the state is already updated when the listener is called[0m [32m?[0m
+[36m?     ??[0m [34mFinish: saves the workout to the log and closes it[0m [32m?[0m
+[36m?     ??[0m [34mObserver: a rejected action does not tell the listener anything[0m [32m?[0m
+[36m?     ??[0m [34mAdd: every exercise gets the date of its workout[0m [32m?[0m
+[36m?     ??[0m [34mDiscard: closes the workout without saving it[0m [32m?[0m
+[36m?     ??[0m [34mGoal: a new goal replaces the old one[0m [32m?[0m
+[36m?     ??[0m [34mStart: opens a workout with the given name and date[0m [32m?[0m
+[36m?     ??[0m [34mStart: a second workout while one is open is rejected and the first is kept[0m [32m?[0m
+[36m?     ??[0m [34mAdd: all three exercise types are rejected when no workout is open[0m [32m?[0m
+[36m?     ??[0m [34mAdd: an invalid exercise is rejected and the workout is unchanged[0m [32m?[0m
+[36m??[0m [36mJUnit Vintage[0m [32m?[0m
+[36m??[0m [36mJUnit Platform Suite[0m [32m?[0m
+
+Test run finished after 419 ms
+[         8 containers found      ]
+[         0 containers skipped    ]
+[         8 containers started    ]
+[         0 containers aborted    ]
+[         8 containers successful ]
+[         0 containers failed     ]
+[        66 tests found           ]
+[         0 tests skipped         ]
+[        66 tests started         ]
+[         0 tests aborted         ]
+[        66 tests successful      ]
+[         0 tests failed          ]
+
