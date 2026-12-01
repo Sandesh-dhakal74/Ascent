@@ -1,5 +1,7 @@
 package ascent.controller;
 
+import java.util.ArrayList;
+import java.util.List;
 import ascent.model.CardioExercise;
 import ascent.model.Exercise;
 import ascent.model.FlexibilityExercise;
@@ -18,6 +20,11 @@ import ascent.model.WorkoutLog;
  *
  * Every method either does its job or throws an exception with a
  * message that is safe to show to the user.
+ *
+ * This class is the subject in the Observer pattern. Screens register
+ * as AscentListener objects, and the controller tells every one of
+ * them whenever the state changes. The controller never needs to know
+ * which screens exist.
  */
 public class AscentController
 {
@@ -27,16 +34,37 @@ public class AscentController
    private Workout currentWorkout;
    /** The calorie goal the user set, or null if there isn't one yet. */
    private Goal currentGoal;
+   /** The screens that want to hear when the state changes. */
+   private List<AscentListener> listeners;
 
    /**
       Constructs a controller with an empty log, no open workout,
-      and no goal.
+      no goal, and no listeners.
    */
    public AscentController()
    {
       log = new WorkoutLog();
       currentWorkout = null;
       currentGoal = null;
+      listeners = new ArrayList<AscentListener>();
+   }
+
+   /**
+      Registers a listener to be told whenever the state changes.
+      @param listener the listener to add
+   */
+   public void addListener(AscentListener listener)
+   {
+      listeners.add(listener);
+   }
+
+   /**
+      Stops telling a listener about changes.
+      @param listener the listener to remove
+   */
+   public void removeListener(AscentListener listener)
+   {
+      listeners.remove(listener);
    }
 
    /**
@@ -81,6 +109,7 @@ public class AscentController
                + currentWorkout.getWorkoutName() + "). Finish or discard it first");
       }
       currentWorkout = new Workout(name, date);
+      notifyListeners();
    }
 
    /**
@@ -100,6 +129,7 @@ public class AscentController
       Workout workout = requireOpenWorkout();
       Exercise exercise = new StrengthExercise(name, workout.getDate(), notes, sets, reps, weightLbs);
       workout.addExercise(exercise);
+      notifyListeners();
       return exercise;
    }
 
@@ -119,6 +149,7 @@ public class AscentController
       Workout workout = requireOpenWorkout();
       Exercise exercise = new CardioExercise(name, workout.getDate(), notes, distanceMiles, durationMinutes);
       workout.addExercise(exercise);
+      notifyListeners();
       return exercise;
    }
 
@@ -138,6 +169,7 @@ public class AscentController
       Workout workout = requireOpenWorkout();
       Exercise exercise = new FlexibilityExercise(name, workout.getDate(), notes, durationMinutes, intensityLevel);
       workout.addExercise(exercise);
+      notifyListeners();
       return exercise;
    }
 
@@ -156,6 +188,7 @@ public class AscentController
       }
       log.addWorkout(workout);
       currentWorkout = null;
+      notifyListeners();
       return workout;
    }
 
@@ -167,6 +200,7 @@ public class AscentController
    {
       requireOpenWorkout();
       currentWorkout = null;
+      notifyListeners();
    }
 
    /**
@@ -178,6 +212,18 @@ public class AscentController
    public void setGoal(String description, double targetCalories)
    {
       currentGoal = new Goal(description, targetCalories);
+      notifyListeners();
+   }
+
+   /**
+      Tells every registered listener that the state has changed.
+   */
+   private void notifyListeners()
+   {
+      for (AscentListener listener : listeners)
+      {
+         listener.stateChanged();
+      }
    }
 
    /**

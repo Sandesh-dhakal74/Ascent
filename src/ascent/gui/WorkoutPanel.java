@@ -18,6 +18,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import ascent.controller.AscentController;
+import ascent.controller.AscentListener;
 import ascent.model.Exercise;
 import ascent.model.Workout;
 
@@ -26,13 +27,14 @@ import ascent.model.Workout;
  * it, and then finishes it to save it to the history. Buttons are
  * enabled only when they make sense: the start fields while no workout
  * is open, and Add, Finish, and Discard while one is.
+ *
+ * The panel is an observer of the controller. It redraws itself
+ * whenever the controller announces a change.
  */
-public class WorkoutPanel extends JPanel
+public class WorkoutPanel extends JPanel implements AscentListener
 {
    /** Carries out every action on this tab. */
    private AscentController controller;
-   /** Called after anything changes so every tab can redraw. */
-   private Runnable onChange;
 
    /** Name of the workout to start. */
    private JTextField nameField;
@@ -56,14 +58,13 @@ public class WorkoutPanel extends JPanel
    private MessageLabel message;
 
    /**
-      Constructs the Workout tab.
+      Constructs the Workout tab. The caller registers the panel with
+      the controller so it hears about changes.
       @param controller the controller that carries out the actions
-      @param onChange called after any change so all tabs refresh
    */
-   public WorkoutPanel(AscentController controller, Runnable onChange)
+   public WorkoutPanel(AscentController controller)
    {
       this.controller = controller;
-      this.onChange = onChange;
 
       setLayout(new BorderLayout(10, 10));
       setBorder(new EmptyBorder(12, 12, 12, 12));
@@ -74,9 +75,18 @@ public class WorkoutPanel extends JPanel
    }
 
    /**
+      Called by the controller when anything changes. Redraws the tab.
+   */
+   @Override
+   public void stateChanged()
+   {
+      refresh();
+   }
+
+   /**
       Redraws the tab to match the controller's current state.
    */
-   public void refresh()
+   private void refresh()
    {
       Workout workout = controller.getCurrentWorkout();
       boolean open = (workout != null);
@@ -184,7 +194,6 @@ public class WorkoutPanel extends JPanel
          controller.startWorkout(name, date);
          nameField.setText("");
          message.showInfo("Started workout: " + name);
-         onChange.run();
       }
       catch (IllegalArgumentException | IllegalStateException e)
       {
@@ -203,7 +212,10 @@ public class WorkoutPanel extends JPanel
       if (added != null)
       {
          message.showInfo("Added: " + added.getSummary());
-         onChange.run();
+      }
+      else
+      {
+         message.showInfo("Cancelled. Nothing was added.");
       }
    }
 
@@ -215,7 +227,6 @@ public class WorkoutPanel extends JPanel
          Workout saved = controller.finishWorkout();
          message.showInfo(String.format("Workout saved: %s, ~%.0f calories",
                saved.getWorkoutName(), saved.getTotalCalories()));
-         onChange.run();
       }
       catch (IllegalStateException e)
       {
@@ -237,7 +248,6 @@ public class WorkoutPanel extends JPanel
       {
          controller.discardWorkout();
          message.showInfo("Workout discarded.");
-         onChange.run();
       }
       catch (IllegalStateException e)
       {

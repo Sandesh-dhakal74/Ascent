@@ -12,6 +12,7 @@ import javax.swing.JSplitPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import ascent.controller.AscentController;
+import ascent.controller.AscentListener;
 import ascent.model.Exercise;
 import ascent.model.Workout;
 import ascent.model.WorkoutLog;
@@ -20,8 +21,11 @@ import ascent.model.WorkoutLog;
  * The History tab. The left list shows every finished workout with its
  * calories. Picking one shows its exercises on the right. The lifetime
  * calorie total sits at the bottom.
+ *
+ * The panel is an observer of the controller. It redraws itself
+ * whenever the controller announces a change.
  */
-public class HistoryPanel extends JPanel
+public class HistoryPanel extends JPanel implements AscentListener
 {
    /** Supplies the workout log. */
    private AscentController controller;
@@ -72,10 +76,19 @@ public class HistoryPanel extends JPanel
    }
 
    /**
+      Called by the controller when anything changes. Redraws the tab.
+   */
+   @Override
+   public void stateChanged()
+   {
+      refresh();
+   }
+
+   /**
       Redraws the tab to match the workout log. Keeps the same workout
       selected if there was one, otherwise selects the most recent.
    */
-   public void refresh()
+   private void refresh()
    {
       WorkoutLog log = controller.getLog();
       int selected = workoutList.getSelectedIndex();

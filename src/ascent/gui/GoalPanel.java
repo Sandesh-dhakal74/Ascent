@@ -11,19 +11,21 @@ import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 import ascent.controller.AscentController;
+import ascent.controller.AscentListener;
 import ascent.model.Goal;
 import ascent.model.WorkoutLog;
 
 /**
  * The Goal tab. The user sets a calorie target here, and a progress
  * bar shows how much of it the finished workouts have reached.
+ *
+ * The panel is an observer of the controller. It redraws itself
+ * whenever the controller announces a change.
  */
-public class GoalPanel extends JPanel
+public class GoalPanel extends JPanel implements AscentListener
 {
    /** Supplies the goal and the workout log. */
    private AscentController controller;
-   /** Called after the goal changes so every tab can redraw. */
-   private Runnable onChange;
 
    /** What the goal is for. */
    private JTextField descriptionField;
@@ -41,12 +43,10 @@ public class GoalPanel extends JPanel
    /**
       Constructs the Goal tab.
       @param controller the controller that holds the goal and the log
-      @param onChange called after the goal changes so all tabs refresh
    */
-   public GoalPanel(AscentController controller, Runnable onChange)
+   public GoalPanel(AscentController controller)
    {
       this.controller = controller;
-      this.onChange = onChange;
 
       setLayout(new BorderLayout(10, 10));
       setBorder(new EmptyBorder(12, 12, 12, 12));
@@ -56,9 +56,18 @@ public class GoalPanel extends JPanel
    }
 
    /**
+      Called by the controller when anything changes. Redraws the tab.
+   */
+   @Override
+   public void stateChanged()
+   {
+      refresh();
+   }
+
+   /**
       Redraws the tab to match the current goal and workout log.
    */
-   public void refresh()
+   private void refresh()
    {
       Goal goal = controller.getGoal();
       if (goal == null)
@@ -147,7 +156,6 @@ public class GoalPanel extends JPanel
          double target = FormInput.number("Target calories", targetField.getText());
          controller.setGoal(description, target);
          message.showInfo("Goal set.");
-         onChange.run();
       }
       catch (IllegalArgumentException e)
       {

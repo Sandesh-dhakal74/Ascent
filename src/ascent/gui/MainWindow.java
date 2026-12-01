@@ -6,30 +6,28 @@ import ascent.controller.AscentController;
 
 /**
  * The main window of Ascent. It holds three tabs (Workout, History,
- * and Goal) that all read from the same controller. Whenever one tab
- * changes something, refreshAll() redraws every tab so the display
- * always matches the application state.
+ * and Goal) that all read from the same controller. Each tab registers
+ * with the controller as a listener, so whenever the state changes the
+ * controller tells every tab and each one redraws itself.
  */
 public class MainWindow extends JFrame
 {
-   /** The Workout tab. */
-   private WorkoutPanel workoutPanel;
-   /** The History tab. */
-   private HistoryPanel historyPanel;
-   /** The Goal tab. */
-   private GoalPanel goalPanel;
-
    /**
-      Constructs the main window with its three tabs.
+      Constructs the main window with its three tabs and registers
+      each tab as a listener of the controller.
       @param controller the controller shared by every tab
    */
    public MainWindow(AscentController controller)
    {
       super("Ascent: Fitness Workout Planner");
 
-      workoutPanel = new WorkoutPanel(controller, this::refreshAll);
-      historyPanel = new HistoryPanel(controller);
-      goalPanel = new GoalPanel(controller, this::refreshAll);
+      WorkoutPanel workoutPanel = new WorkoutPanel(controller);
+      HistoryPanel historyPanel = new HistoryPanel(controller);
+      GoalPanel goalPanel = new GoalPanel(controller);
+
+      controller.addListener(workoutPanel);
+      controller.addListener(historyPanel);
+      controller.addListener(goalPanel);
 
       JTabbedPane tabs = new JTabbedPane();
       tabs.addTab("Workout", workoutPanel);
@@ -40,15 +38,5 @@ public class MainWindow extends JFrame
       setDefaultCloseOperation(EXIT_ON_CLOSE);
       setSize(820, 560);
       setLocationRelativeTo(null);
-   }
-
-   /**
-      Redraws every tab from the controller's current state.
-   */
-   public void refreshAll()
-   {
-      workoutPanel.refresh();
-      historyPanel.refresh();
-      goalPanel.refresh();
    }
 }
