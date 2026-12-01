@@ -1,7 +1,9 @@
 package ascent.gui;
 
 import java.awt.Color;
+import java.util.logging.Logger;
 import javax.swing.JLabel;
+import ascent.controller.AppLog;
 
 /**
  * A one-line label for telling the user what just happened. Errors
@@ -10,6 +12,8 @@ import javax.swing.JLabel;
  */
 public class MessageLabel extends JLabel
 {
+   /** Where this class writes its log lines. */
+   private static final Logger LOG = AppLog.get(MessageLabel.class);
    /** Color used for error messages. */
    private static final Color ERROR_COLOR = new Color(176, 0, 32);
    /** Color used for confirmations. */
@@ -24,11 +28,14 @@ public class MessageLabel extends JLabel
    }
 
    /**
-      Shows an error message in red.
+      Shows an error message in red and records it in the log as a
+      warning. Every screen reports rejected input through this method,
+      so this one line covers all of them.
       @param message the text to show
    */
    public void showError(String message)
    {
+      LOG.warning("Rejected: " + message);
       setForeground(ERROR_COLOR);
       setText(message);
    }

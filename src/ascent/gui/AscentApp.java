@@ -1,7 +1,10 @@
 package ascent.gui;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import ascent.controller.AppLog;
 import ascent.controller.AscentController;
 
 /**
@@ -16,12 +19,20 @@ public class AscentApp
    }
 
    /**
-      Starts the program. Uses the operating system's look and feel
-      when it is available.
+      Starts the program. Turns on logging first, then opens the main
+      window. Uses the operating system's look and feel when it is
+      available. Any error that nothing else catches is written to the
+      log as SEVERE instead of disappearing.
       @param args command line arguments, not used
    */
    public static void main(String[] args)
    {
+      AppLog.start(AppLog.DEFAULT_FILE);
+      Logger log = AppLog.get(AscentApp.class);
+      log.info("Ascent started (Java " + System.getProperty("java.version") + ")");
+      Thread.setDefaultUncaughtExceptionHandler((thread, error) ->
+            log.log(Level.SEVERE, "Unexpected error in thread " + thread.getName(), error));
+
       SwingUtilities.invokeLater(() ->
       {
          try

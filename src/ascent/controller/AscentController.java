@@ -2,6 +2,7 @@ package ascent.controller;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 import ascent.model.CardioExercise;
 import ascent.model.Exercise;
 import ascent.model.FlexibilityExercise;
@@ -28,6 +29,9 @@ import ascent.model.WorkoutLog;
  */
 public class AscentController
 {
+   /** Where this class writes its log lines. */
+   private static final Logger LOG = AppLog.get(AscentController.class);
+
    /** All the workouts finished so far. */
    private WorkoutLog log;
    /** The workout being built right now, or null if none is open. */
@@ -109,6 +113,7 @@ public class AscentController
                + currentWorkout.getWorkoutName() + "). Finish or discard it first");
       }
       currentWorkout = new Workout(name, date);
+      LOG.info("Started workout '" + name + "' (" + date + ")");
       notifyListeners();
    }
 
@@ -129,6 +134,7 @@ public class AscentController
       Workout workout = requireOpenWorkout();
       Exercise exercise = new StrengthExercise(name, workout.getDate(), notes, sets, reps, weightLbs);
       workout.addExercise(exercise);
+      LOG.info("Added exercise to '" + workout.getWorkoutName() + "': " + exercise.getSummary());
       notifyListeners();
       return exercise;
    }
@@ -149,6 +155,7 @@ public class AscentController
       Workout workout = requireOpenWorkout();
       Exercise exercise = new CardioExercise(name, workout.getDate(), notes, distanceMiles, durationMinutes);
       workout.addExercise(exercise);
+      LOG.info("Added exercise to '" + workout.getWorkoutName() + "': " + exercise.getSummary());
       notifyListeners();
       return exercise;
    }
@@ -169,6 +176,7 @@ public class AscentController
       Workout workout = requireOpenWorkout();
       Exercise exercise = new FlexibilityExercise(name, workout.getDate(), notes, durationMinutes, intensityLevel);
       workout.addExercise(exercise);
+      LOG.info("Added exercise to '" + workout.getWorkoutName() + "': " + exercise.getSummary());
       notifyListeners();
       return exercise;
    }
@@ -188,6 +196,8 @@ public class AscentController
       }
       log.addWorkout(workout);
       currentWorkout = null;
+      LOG.info(String.format("Finished workout '%s': %d exercise(s), ~%.0f cal",
+            workout.getWorkoutName(), workout.getExerciseCount(), workout.getTotalCalories()));
       notifyListeners();
       return workout;
    }
@@ -198,8 +208,10 @@ public class AscentController
    */
    public void discardWorkout()
    {
-      requireOpenWorkout();
+      Workout workout = requireOpenWorkout();
       currentWorkout = null;
+      LOG.info("Discarded workout '" + workout.getWorkoutName() + "' with "
+            + workout.getExerciseCount() + " exercise(s)");
       notifyListeners();
    }
 
@@ -212,6 +224,7 @@ public class AscentController
    public void setGoal(String description, double targetCalories)
    {
       currentGoal = new Goal(description, targetCalories);
+      LOG.info(String.format("Goal set: '%s', target ~%.0f cal", description, targetCalories));
       notifyListeners();
    }
 
@@ -220,6 +233,7 @@ public class AscentController
    */
    private void notifyListeners()
    {
+      LOG.fine("Telling " + listeners.size() + " listener(s) the state changed");
       for (AscentListener listener : listeners)
       {
          listener.stateChanged();
